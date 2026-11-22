@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="{{ language or metadata.language or 'en' }}">
-<zd-include src="head.html" title="metadata.title" styles="'links.css'" links="true" />
+<zd-include src="head.html" title="metadata.title" styles="'links.css'" />
 
 <body>
-  <main id="main" role="main">
+  <main id="main">
     {{ content | safe }}
   </main>
 </body>

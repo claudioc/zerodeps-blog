@@ -4,7 +4,7 @@ Reference guide for customizing your site, writing posts, editing templates and 
 
 ## Customize
 
-1. Edit `site.config.json`: site URL, title, author, navigation, social links, content license.
+1. Edit `site.config.json`: site URL, title, author, navigation, social links.
 2. Replace `src/assets/avatar.svg` and `src/assets/favicon.ico`.
 3. Write your about page in `src/about/index.md`.
 4. Delete the sample posts in `src/posts/` and add your own.

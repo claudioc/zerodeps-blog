@@ -3,8 +3,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="max-snippet:-1, max-image-preview: large, max-video-preview: -1">
   <title>{{ title or metadata.title }}</title>
-  <link rel="shortcut icon" href="/assets/favicon.ico" type="image/x-icon">
-  <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="/assets/favicon.ico">
   <meta name="author" content="{{ metadata.author.name }}">
   <meta name="description" content="{{ description or title or metadata.title }}">
   <meta name="generator" content="{{ generator }}">
@@ -23,6 +22,5 @@
   <link rel="canonical" href="{{ metadata.url }}{{ canonicalUrl or page.url }}">
   <link rel="alternate" href="{{ metadata.feed.path | url }}" type="application/atom+xml" title="{{ metadata.title }}">
   <meta name="referrer" content="no-referrer-when-downgrade">
-  <link rel="preconnect" href="/" crossorigin>
   <link href="{{ ('/css/' + (styles or 'main.css')) | cacheBust }}" rel="stylesheet">
 </head>
