@@ -945,9 +945,24 @@ function copyDirRecursive(src, dest) {
   }
 }
 
+/**
+ * Remove all entries inside `dir` without deleting `dir` itself so Node's
+ * `--allow-fs-write=./_site/` permission scope stays valid.
+ */
+function cleanDir(dir) {
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+    return;
+  }
+  for (const entry of fs.readdirSync(dir)) {
+    fs.rmSync(path.join(dir, entry), { recursive: true, force: true });
+  }
+}
+
 export function buildSite({ includeDrafts = false } = {}) {
   const startTime = performance.now();
   templateCache.clear();
+  cleanDir(OUT_DIR);
 
   METADATA = loadMetadata();
   const metadata = METADATA;

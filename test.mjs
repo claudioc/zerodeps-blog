@@ -101,7 +101,12 @@ test('parseSimpleYaml parses scalars, arrays, booleans, and nested objects', () 
 });
 
 test('buildSite generates expected output files including robots.txt and valid <time datetime>', () => {
+  const staleFile = path.join(OUT_DIR, '__stale-test-file__.html');
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.writeFileSync(staleFile, 'stale', 'utf8');
+
   buildSite();
+  assert.equal(fs.existsSync(staleFile), false);
   assert.ok(fs.existsSync(path.join(OUT_DIR, 'index.html')));
   assert.ok(fs.existsSync(path.join(OUT_DIR, 'robots.txt')));
   assert.ok(fs.existsSync(path.join(OUT_DIR, 'sitemap.xml')));
