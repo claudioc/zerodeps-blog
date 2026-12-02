@@ -117,3 +117,33 @@ test('buildSite generates expected output files including robots.txt and valid <
   assert.match(indexHtml, /<time datetime="\d{4}-\d{2}-\d{2}">/);
   assert.match(indexHtml, /href="\/css\/main\.css\?v=[0-9a-f]{8}"/);
 });
+
+test('head.html emits robots noindex for draft and noindex pages', () => {
+  const headTpl = fs.readFileSync(path.join(__dirname, 'src/_includes/head.html'), 'utf8');
+  const baseCtx = {
+    title: 'Test',
+    page: { url: '/posts/test/' },
+    metadata: {
+      url: 'https://example.com',
+      title: 'Site',
+      subtitle: 'Sub',
+      ogImage: '/assets/og.png',
+      ogImageAlt: 'OG Alt',
+      author: { name: 'Author' },
+      feed: { path: '/feed/feed.xml' },
+    },
+  };
+
+  const normalHtml = renderTemplateString(headTpl, { ...baseCtx, draft: false });
+  assert.match(
+    normalHtml,
+    /<meta name="robots" content="max-snippet:-1, max-image-preview: large, max-video-preview: -1">/,
+  );
+  assert.doesNotMatch(normalHtml, /noindex/);
+
+  const draftHtml = renderTemplateString(headTpl, { ...baseCtx, draft: true });
+  assert.match(draftHtml, /<meta name="robots" content="noindex, nofollow">/);
+
+  const noindexHtml = renderTemplateString(headTpl, { ...baseCtx, noindex: true });
+  assert.match(noindexHtml, /<meta name="robots" content="noindex, nofollow">/);
+});

@@ -1,7 +1,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="max-snippet:-1, max-image-preview: large, max-video-preview: -1">
+  <meta name="robots" content="{{ (draft or noindex) ? 'noindex, nofollow' : 'max-snippet:-1, max-image-preview: large, max-video-preview: -1' }}">
   <title>{{ title or metadata.title }}</title>
   <link rel="icon" href="/assets/favicon.ico">
   <meta name="author" content="{{ metadata.author.name }}">

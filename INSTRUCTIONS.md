@@ -20,7 +20,8 @@ title: 'My post'
 description: 'Short summary'
 date: 2026-01-01
 tags: ['post']        # add 'pinned' to show it on the home page
-draft: false          # set to true to hide from `npm run build` (still visible in `npm run serve`)
+draft: false          # set to true to hide from `npm run build` (visible in `npm run serve` with `noindex, nofollow`)
+noindex: false        # optional: set to true to emit `<meta name="robots" content="noindex, nofollow">`
 ---
 First paragraph = excerpt.
 ---
