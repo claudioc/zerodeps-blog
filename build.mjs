@@ -1068,8 +1068,61 @@ export function buildSite({ includeDrafts = false } = {}) {
     fs.writeFileSync(outPath, finalOutput, 'utf8');
   }
 
+  // 6. Generate per-year index pages (/posts/<YYYY>/index.html) so year directories never 404
+  const yearPageCount = generateYearIndexPages(collections, metadata);
+
   const elapsed = (performance.now() - startTime).toFixed(1);
-  console.log(`Built ${pages.length} files in ${elapsed}ms -> _site/`);
+  console.log(`Built ${pages.length + yearPageCount} files in ${elapsed}ms -> _site/`);
+}
+
+// Generates a static index page at /posts/<YYYY>/index.html for every post year directory.
+function generateYearIndexPages(collections, metadata) {
+  const yearTemplatePath = resolveIncludePath('year-archive.html');
+  if (!fs.existsSync(yearTemplatePath)) return 0;
+
+  const yearMap = new Map();
+  for (const post of collections.post) {
+    const urlMatch = post.url.match(/^\/posts\/(\d{4})\//);
+    const year = urlMatch ? urlMatch[1] : String(post.date.getFullYear());
+    if (!yearMap.has(year)) yearMap.set(year, []);
+    yearMap.get(year).push(post);
+  }
+
+  const years = Array.from(yearMap.keys()).sort();
+  const rawTemplate = fs.readFileSync(yearTemplatePath, 'utf8');
+
+  for (let i = 0; i < years.length; i++) {
+    const year = years[i];
+    const yearPosts = yearMap.get(year);
+    const prevYear = i > 0 ? years[i - 1] : null;
+    const nextYear = i < years.length - 1 ? years[i + 1] : null;
+    const pageObj = {
+      url: `/posts/${year}/`,
+      date: yearPosts[yearPosts.length - 1].date,
+    };
+    const pageData = {
+      layout: 'base-layout.html',
+      title: `Posts from ${year}`,
+      description: `All blog posts published in ${year}.`,
+      year,
+      yearPosts,
+      prevYear,
+      nextYear,
+    };
+
+    const innerContent = renderTemplateString(rawTemplate, {
+      ...pageData,
+      page: pageObj,
+      collections,
+      metadata,
+    });
+    const finalOutput = renderWithLayouts(innerContent, pageData, pageObj, collections, metadata);
+    const outPath = path.join(OUT_DIR, 'posts', year, 'index.html');
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, finalOutput, 'utf8');
+  }
+
+  return years.length;
 }
 
 // ---------------------------------------------------------------------------

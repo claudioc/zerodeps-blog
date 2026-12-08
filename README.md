@@ -21,7 +21,7 @@ The story behind it: [Moving away from Eleventy](https://claudio.cica.li/posts/2
 
 - Markdown posts with front matter and excerpts
 - Minimal template engine (`{{ }}`, `<zd-if>`, `<zd-for>`, `<zd-set>`, `<zd-include>`)
-- Home, archive, about, links and 404 pages
+- Home, archive, per-year index (`/posts/<year>/`), about, links and 404 pages
 - Atom feed and sitemap
 - Built-in dev server with `npm run serve`
 

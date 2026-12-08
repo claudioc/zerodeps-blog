@@ -116,6 +116,11 @@ test('buildSite generates expected output files including robots.txt and valid <
   assert.match(indexHtml, /<html lang="en">/);
   assert.match(indexHtml, /<time datetime="\d{4}-\d{2}-\d{2}">/);
   assert.match(indexHtml, /href="\/css\/main\.css\?v=[0-9a-f]{8}"/);
+
+  assert.ok(fs.existsSync(path.join(OUT_DIR, 'posts/2026/index.html')));
+  const year2026Html = fs.readFileSync(path.join(OUT_DIR, 'posts/2026/index.html'), 'utf8');
+  assert.match(year2026Html, /<h1>Posts from 2026<\/h1>/);
+  assert.match(year2026Html, /href="\/posts\/"/);
 });
 
 test('head.html emits robots noindex for draft and noindex pages', () => {
