@@ -1,0 +1,15 @@
+<article class="archive">
+  <h1>Posts from {{ year }}</h1>
+  <zd-include src="posts-list.html" postslist="yearPosts" showExcerpt="true" />
+  <nav class="year-archive-nav" aria-label="Year archive navigation">
+    <a href="{{ '/posts/' | url }}">← All posts</a>
+    <div class="year-archive-pager">
+      <zd-if cond="prevYear">
+        <a href="{{ '/posts/' + prevYear + '/' | url }}">← {{ prevYear }}</a>
+      </zd-if>
+      <zd-if cond="nextYear">
+        <a href="{{ '/posts/' + nextYear + '/' | url }}">{{ nextYear }} →</a>
+      </zd-if>
+    </div>
+  </nav>
+</article>
